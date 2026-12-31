@@ -390,3 +390,251 @@ class _CoveriaHomeState extends State<CoveriaHome> {
     );
   }
 }
+class CoveriaShop extends StatefulWidget {
+  const CoveriaShop({super.key});
+
+  @override
+  State<CoveriaShop> createState() => _CoveriaShopState();
+}
+
+class _CoveriaShopState extends State<CoveriaShop> {
+  final products = [
+    {
+      'name': 'پارچه کشی کاور مبلمان',
+      'type': 'پارچه‌ای',
+      'color': 0xFF8B5CF6,
+      'icon': Icons.chair_alt,
+      'price': 0,
+    },
+    {
+      'name': 'سلفون شفاف کاور',
+      'type': 'سلفونی',
+      'color': 0xFF06B6D4,
+      'icon': Icons.weekend,
+      'price': 0,
+    },
+    {
+      'name': 'پارچه بافت برجسته',
+      'type': 'پارچه‌ای',
+      'color': 0xFFF59E0B,
+      'icon': Icons.texture,
+      'price': 0,
+    },
+    {
+      'name': 'کاور آماده مبلمان',
+      'type': 'کاور آماده',
+      'color': 0xFFEC4899,
+      'icon': Icons.shopping_bag,
+      'price': 0,
+    },
+  ];
+
+  final Map<int, int> cart = {};
+  String selected = 'همه';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFF8F0),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF5B21B6),
+        foregroundColor: Colors.white,
+        title: const Text('فروشگاه تخصصی کاوریا'),
+        actions: [
+          IconButton(
+            onPressed: () => showCart(context),
+            icon: Badge(
+              isLabelVisible: cart.isNotEmpty,
+              label: Text('${cart.length}'),
+              child: const Icon(Icons.shopping_cart),
+            ),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [
+                  Color(0xFF7C3AED),
+                  Color(0xFFEC4899),
+                  Color(0xFFFFA94D),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.storefront,
+                  color: Colors.white,
+                  size: 38,
+                ),
+                SizedBox(height: 12),
+                Text(
+                  'دنیای رنگارنگ کاور مبلمان',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 23,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'انتخاب پارچه، سلفون و کاور دلخواه',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 22),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final type in [
+                'همه',
+                'پارچه‌ای',
+                'سلفونی',
+                'کاور آماده',
+              ])
+                ChoiceChip(
+                  label: Text(type),
+                  selected: selected == type,
+                  selectedColor: const Color(0xFFFFD6E8),
+                  onSelected: (_) {
+                    setState(() => selected = type);
+                  },
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: products.length,
+            gridDelegate:
+                const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 0.85,
+            ),
+            itemBuilder: (context, index) {
+              final product = products[index];
+
+              if (selected != 'همه' &&
+                  selected != product['type']) {
+                return const SizedBox.shrink();
+              }
+
+              final color = Color(product['color'] as int);
+
+              return Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.12),
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(
+                    color: color.withOpacity(0.4),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Center(
+                        child: Icon(
+                          product['icon'] as IconData,
+                          color: color,
+                          size: 55,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      product['name'] as String,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    const Text('قیمت: استعلامی'),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: color,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            cart[index] =
+                                (cart[index] ?? 0) + 1;
+                          });
+                        },
+                        child: const Text('افزودن'),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  void showCart(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'سبد خرید کاوریا',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 20),
+              if (cart.isEmpty)
+                const Text('سبد خرید خالی است'),
+              for (final entry in cart.entries)
+                ListTile(
+                  title: Text(
+                    products[entry.key]['name'] as String,
+                  ),
+                  trailing: Text('${entry.value} عدد'),
+                ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: cart.isEmpty ? null : () {
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'سبد خرید ثبت موقت شد',
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.receipt_long),
+                label: const Text('ادامه ثبت سفارش'),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
