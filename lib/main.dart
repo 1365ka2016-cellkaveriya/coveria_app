@@ -104,7 +104,7 @@ class _CoveriaHomeState extends State<CoveriaHome> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        heading('کاوریا'),        heading('کاوریا'),
+        heading('کاوریا'),       
 
         item(
           Icons.storefront,
