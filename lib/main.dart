@@ -104,7 +104,19 @@ class _CoveriaHomeState extends State<CoveriaHome> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        heading('کاوریا'),
+        heading('کاوریا'),        heading('کاوریا'),
+
+        item(
+          Icons.storefront,
+          'فروشگاه کاوریا',
+          'خرید پارچه، سلفون و کاور مبلمان',
+          () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const CoveriaShop(),
+            ),
+          ),
+        ),
         const Text(
           'مرجع تخصصی آموزش و سفارش کاور مبلمان',
         ),
