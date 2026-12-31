@@ -70,22 +70,60 @@ class _CoveriaHomeState extends State<CoveriaHome> {
   }
 
   Widget item(
-    IconData icon,
-    String title,
-    String subtitle,
-    VoidCallback action,
-  ) {
-    return Card(
+  IconData icon,
+  String title,
+  String subtitle,
+  VoidCallback action,
+) {
+  return Card(
+    elevation: 0,
+    margin: const EdgeInsets.only(bottom: 14),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(22),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color(0xFFFFE4EA),
+            Color(0xFFE3F8F1),
+          ],
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+        ),
+      ),
       child: ListTile(
-        leading: Icon(icon),
-        title: Text(title),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 12,
+        ),
+        leading: CircleAvatar(
+          radius: 25,
+          backgroundColor: Colors.white,
+          child: Icon(
+            icon,
+            color: Color(0xFFE87991),
+            size: 27,
+          ),
+        ),
+        title: Text(
+          title,
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+          ),
+        ),
         subtitle: Text(subtitle),
-        trailing: const Icon(Icons.chevron_left),
+        trailing: const Icon(
+          Icons.chevron_left,
+          color: Color(0xFF8B6A82),
+        ),
         onTap: action,
       ),
-    );
-  }
-
+    ),
+  );
+}
   Widget input(String name) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -104,10 +142,51 @@ class _CoveriaHomeState extends State<CoveriaHome> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        heading('کاوریا'),       
+          Container(
+  padding: const EdgeInsets.all(22),
+  decoration: BoxDecoration(
+    gradient: const LinearGradient(
+      colors: [
+        Color(0xFFFFD5DF),
+        Color(0xFFFFE6B5),
+        Color(0xFFD9F7EF),
+      ],
+      begin: Alignment.topRight,
+      end: Alignment.bottomLeft,
+    ),
+    borderRadius: BorderRadius.circular(28),
+  ),
+  child: const Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        'کاوریا',
+        style: TextStyle(
+          fontSize: 34,
+          fontWeight: FontWeight.bold,
+          color: Color(0xFF50364D),
+        ),
+      ),
+      SizedBox(height: 12),
+      Text(
+        'به مبلمانت زندگی تازه بده',
+        style: TextStyle(
+          fontSize: 21,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      SizedBox(height: 10),
+      Text(
+        'فروشگاه، آموزش و سفارش تخصصی کاور مبلمان',
+        style: TextStyle(fontSize: 15),
+      ),
+    ],
+  ),
+),
+const SizedBox(height: 24),     
 
         item(
-          Icons.storefront,
+          Icons.storefront_rounded,
           'فروشگاه کاوریا',
           'خرید پارچه، سلفون و کاور مبلمان',
           () => Navigator.push(
