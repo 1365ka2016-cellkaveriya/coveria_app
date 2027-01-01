@@ -844,10 +844,10 @@ class MoblajShop extends StatefulWidget {
 
 class _MoblajShopState extends State<MoblajShop> {
   final List<Map<String, dynamic>> products = [
-    {'name':'پارچه کشی چهارطرف‌کش','type':'پارچه‌ای','color':0xFF19B7A5,'icon':Icons.texture_rounded,'tag':'پرفروش'},
-    {'name':'پارچه بافت برجسته','type':'پارچه‌ای','color':0xFFFF9F43,'icon':Icons.grid_4x4_rounded,'tag':'خاص و لوکس'},
-    {'name':'سلفون شفاف کاور','type':'سلفونی','color':0xFF55A8F5,'icon':Icons.layers_rounded,'tag':'شفاف و محافظ'},
-    {'name':'کاور آماده مبلمان','type':'کاور آماده','color':0xFFFF5792,'icon':Icons.weekend_rounded,'tag':'آماده سفارش'},
+    {'name':'پارچه کشی چهارطرف‌کش','type':'پارچه‌ای','color':0xFF19B7A5,'icon':Icons.texture_rounded,'tag':'پرفروش','image':'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1000'},
+    {'name':'پارچه بافت برجسته','type':'پارچه‌ای','color':0xFFFF9F43,'icon':Icons.grid_4x4_rounded,'tag':'خاص و لوکس','image':'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1000'},
+    {'name':'سلفون شفاف کاور','type':'سلفونی','color':0xFF55A8F5,'icon':Icons.layers_rounded,'tag':'شفاف و محافظ','image':'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000'},
+    {'name':'کاور آماده مبلمان','type':'کاور آماده','color':0xFFFF5792,'icon':Icons.weekend_rounded,'tag':'آماده سفارش','image':'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1000'},
   ];
   final Map<int, int> cart = {};
   String selected = 'همه';
@@ -895,6 +895,14 @@ class _MoblajShopState extends State<MoblajShop> {
             ),
             child: Stack(
               children: [
+                Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(30),
+                  child: Image.network('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400',
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const SizedBox.expand()))),
+                Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30),
+                  gradient: LinearGradient(begin: Alignment.centerRight, end: Alignment.centerLeft,
+                    colors: [Color(0xDD713B86), Color(0xA8E84F91), Color(0x22FFAA4D)])))),
                 Positioned(right: -28, top: -32, child: _ShopGlow(size: 150, color: Color(0x55FFFFFF))),
                 Positioned(left: -34, bottom: -55, child: _ShopGlow(size: 170, color: Color(0x44FFE16A))),
                 Positioned(left: 10, bottom: 2, child: Icon(Icons.weekend_rounded, size: 150, color: Colors.white.withOpacity(.17))),
@@ -992,19 +1000,19 @@ class _MoblajShopState extends State<MoblajShop> {
             height: 142,
             width: double.infinity,
             child: Stack(children: [
-              Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
-                gradient: LinearGradient(colors: [color.withOpacity(.88), color.withOpacity(.48)], begin: Alignment.topRight, end: Alignment.bottomLeft)))),
-              Positioned(right: -20, top: -32, child: _ShopGlow(size: 130, color: Colors.white.withOpacity(.18))),
-              Positioned(left: 16, bottom: -18, child: Icon(product['icon'] as IconData, size: 125, color: Colors.white.withOpacity(.22))),
-              Center(child: Container(
-                width: 118, height: 94,
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(.18),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: Colors.white.withOpacity(.45), width: 1.5),
-                ),
-                child: CustomPaint(painter: _FabricTexturePainter(color)),
+              Positioned.fill(child: Image.network(
+                product['image'] as String,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => DecoratedBox(decoration: BoxDecoration(
+                  gradient: LinearGradient(colors: [color.withOpacity(.92), color.withOpacity(.55)], begin: Alignment.topRight, end: Alignment.bottomLeft)),
+                  child: Center(child: Icon(product['icon'] as IconData, size: 90, color: Colors.white.withOpacity(.65)))),
               )),
+              Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+                  colors: [Colors.black.withOpacity(.06), Colors.black.withOpacity(.30)])))),
+              Positioned(right: 12, bottom: 12, child: Text('MOBLAJ • انتخاب رنگ و بافت',
+                style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w900,
+                  shadows: [Shadow(color: Colors.black.withOpacity(.45), blurRadius: 5)]))),
               Positioned(right: 12, top: 12, child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
