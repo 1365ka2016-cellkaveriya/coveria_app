@@ -482,7 +482,7 @@ const SizedBox(height: 24),
   }
 }
 class MoblajShop extends StatefulWidget {
-  const CoveriaShop({super.key});
+  const MoblajShop({super.key});
 
   @override
   State<CoveriaShop> createState() => _CoveriaShopState();
