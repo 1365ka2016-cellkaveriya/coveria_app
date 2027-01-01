@@ -490,7 +490,6 @@ class MoblajShop extends StatefulWidget {
 class _MoblajShopState extends State<MoblajShop> {
   final List<Map<String, dynamic>> products = [
    { 
-    {
       'name': 'پارچه کشی کاور مبلمان',
       'type': 'پارچه‌ای',
       'color': 0xFF8B5CF6,
