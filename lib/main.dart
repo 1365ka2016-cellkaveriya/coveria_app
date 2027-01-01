@@ -844,193 +844,194 @@ class MoblajShop extends StatefulWidget {
 
 class _MoblajShopState extends State<MoblajShop> {
   final List<Map<String, dynamic>> products = [
-   { 
-      'name': 'پارچه کشی کاور مبلمان',
-      'type': 'پارچه‌ای',
-      'color': 0xFF8B5CF6,
-      'icon': Icons.chair_alt,
-      'price': 0,
-    },
-    {
-      'name': 'سلفون شفاف کاور',
-      'type': 'سلفونی',
-      'color': 0xFF06B6D4,
-      'icon': Icons.weekend,
-      'price': 0,
-    },
-    {
-      'name': 'پارچه بافت برجسته',
-      'type': 'پارچه‌ای',
-      'color': 0xFFF59E0B,
-      'icon': Icons.texture,
-      'price': 0,
-    },
-    {
-      'name': 'کاور آماده مبلمان',
-      'type': 'کاور آماده',
-      'color': 0xFFEC4899,
-      'icon': Icons.shopping_bag,
-      'price': 0,
-    },
+    {'name':'پارچه کشی چهارطرف‌کش','type':'پارچه‌ای','color':0xFF19B7A5,'icon':Icons.texture_rounded,'tag':'پرفروش'},
+    {'name':'پارچه بافت برجسته','type':'پارچه‌ای','color':0xFFFF9F43,'icon':Icons.grid_4x4_rounded,'tag':'خاص و لوکس'},
+    {'name':'سلفون شفاف کاور','type':'سلفونی','color':0xFF55A8F5,'icon':Icons.layers_rounded,'tag':'شفاف و محافظ'},
+    {'name':'کاور آماده مبلمان','type':'کاور آماده','color':0xFFFF5792,'icon':Icons.weekend_rounded,'tag':'آماده سفارش'},
   ];
-
   final Map<int, int> cart = {};
   String selected = 'همه';
 
   @override
   Widget build(BuildContext context) {
+    final visible = List<int>.generate(products.length, (i) => i)
+        .where((i) => selected == 'همه' || selected == products[i]['type'])
+        .toList();
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF8F0),
+      backgroundColor: const Color(0xFFFFF8FC),
       appBar: AppBar(
-        backgroundColor: const Color(0xFFE87991),
-        foregroundColor: Colors.white,
-        title: const Text('فروشگاه تخصصی مبلاژ'),
+        backgroundColor: const Color(0xFFFFF8FC),
+        foregroundColor: const Color(0xFF35243C),
+        elevation: 0,
+        title: const Text('ویترین مبلاژ', style: TextStyle(fontWeight: FontWeight.w900)),
         actions: [
-          IconButton(
-            onPressed: () => showCart(context),
-            icon: Badge(
-              isLabelVisible: cart.isNotEmpty,
-              label: Text('${cart.length}'),
-              child: const Icon(Icons.shopping_cart),
+          Padding(
+            padding: const EdgeInsets.only(left: 10),
+            child: IconButton(
+              tooltip: 'سبد انتخاب',
+              onPressed: () => showCart(context),
+              icon: Badge(
+                isLabelVisible: cart.isNotEmpty,
+                label: Text('${cart.values.fold<int>(0, (a,b) => a+b)}'),
+                child: const Icon(Icons.shopping_bag_outlined, size: 27),
+              ),
             ),
           ),
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
           Container(
-            padding: const EdgeInsets.all(22),
+            height: 250,
             decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(30),
               gradient: const LinearGradient(
-                colors: [
-                  Color(0xFF8EDFD0),
-                  Color(0xFFE87991),
-                  Color(0xFFFFA94D),
-                ],
+                colors: [Color(0xFF713B86), Color(0xFFE84F91), Color(0xFFFFA94D)],
+                begin: Alignment.topRight,
+                end: Alignment.bottomLeft,
               ),
-              borderRadius: BorderRadius.circular(24),
+              boxShadow: const [BoxShadow(color: Color(0x33713B86), blurRadius: 22, offset: Offset(0, 10))],
             ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Stack(
               children: [
-                Icon(
-                  Icons.storefront,
-                  color: Colors.white,
-                  size: 38,
-                ),
-                SizedBox(height: 12),
-                Text(
-                  'دنیای رنگارنگ کاور مبلمان',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 23,
-                    fontWeight: FontWeight.bold,
+                Positioned(right: -28, top: -32, child: _ShopGlow(size: 150, color: Color(0x55FFFFFF))),
+                Positioned(left: -34, bottom: -55, child: _ShopGlow(size: 170, color: Color(0x44FFE16A))),
+                Positioned(left: 10, bottom: 2, child: Icon(Icons.weekend_rounded, size: 150, color: Colors.white.withOpacity(.17))),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(color: Colors.white.withOpacity(.2), borderRadius: BorderRadius.circular(30)),
+                        child: const Text('THE MOBLAJ COLLECTION  •  2027', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: .5)),
+                      ),
+                      const Spacer(),
+                      const Text('دنیای بی‌انتهای\nپارچه و کاور', textDirection: TextDirection.rtl,
+                        style: TextStyle(color: Colors.white, fontSize: 29, height: 1.25, fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 8),
+                      const Text('انتخابی خاص برای جان تازه دادن به مبلمان شما', textDirection: TextDirection.rtl,
+                        style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w500)),
+                      const SizedBox(height: 14),
+                      Row(children: [
+                        const Icon(Icons.auto_awesome, color: Color(0xFFFFE58A), size: 18),
+                        const SizedBox(width: 6),
+                        const Text('کیفیت • زیبایی • انتخاب هوشمند', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                      ]),
+                    ],
                   ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'انتخاب پارچه، سلفون و کاور دلخواه',
-                  style: TextStyle(color: Colors.white),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 22),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final type in [
-                'همه',
-                'پارچه‌ای',
-                'سلفونی',
-                'کاور آماده',
-              ])
-                ChoiceChip(
-                  label: Text(type),
-                  selected: selected == type,
-                  selectedColor: const Color(0xFFFFD6E8),
-                  onSelected: (_) {
-                    setState(() => selected = type);
-                  },
-                ),
-            ],
-          ),
           const SizedBox(height: 20),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: products.length,
-            gridDelegate:
-                const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 0.85,
-            ),
-            itemBuilder: (context, index) {
-              final product = products[index];
-
-              if (selected != 'همه' &&
-                  selected != product['type']) {
-                return const SizedBox.shrink();
-              }
-
-              final color = Color(product['color'] as int);
-
-              return Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: color.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(
-                    color: color.withOpacity(0.4),
+          Row(children: [
+            const Expanded(child: Text('کالکشن محصولات', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF35243C)))),
+            Text('${visible.length} محصول', style: const TextStyle(color: Color(0xFF8D7890), fontSize: 12)),
+          ]),
+          const SizedBox(height: 12),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(children: [
+              for (final type in ['همه','پارچه‌ای','سلفونی','کاور آماده'])
+                Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: ChoiceChip(
+                    label: Text(type),
+                    selected: selected == type,
+                    selectedColor: const Color(0xFFFFD7E7),
+                    backgroundColor: Colors.white,
+                    side: BorderSide(color: selected == type ? const Color(0xFFFF76A8) : const Color(0xFFF0E4EC)),
+                    labelStyle: TextStyle(fontWeight: FontWeight.bold, color: selected == type ? const Color(0xFFB52E68) : const Color(0xFF66576A)),
+                    onSelected: (_) => setState(() => selected = type),
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Center(
-                        child: Icon(
-                          product['icon'] as IconData,
-                          color: color,
-                          size: 55,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      product['name'] as String,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    const Text('قیمت: استعلامی'),
-                    const SizedBox(height: 8),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: color,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            cart[index] =
-                                (cart[index] ?? 0) + 1;
-                          });
-                        },
-                        child: const Text('افزودن'),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
+            ]),
+          ),
+          const SizedBox(height: 12),
+          for (final index in visible)
+            _shopProductCard(index),
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE7FAF5),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: const Color(0xFFBDEDE2)),
+            ),
+            child: const Row(children: [
+              Icon(Icons.support_agent_rounded, color: Color(0xFF159D8E), size: 30),
+              SizedBox(width: 12),
+              Expanded(child: Text('برای انتخاب جنس و نوع مناسب کاور، از راهنمایی تخصصی مبلاژ استفاده کنید.',
+                style: TextStyle(fontSize: 12, height: 1.5, fontWeight: FontWeight.w600, color: Color(0xFF285D58)))),
+            ]),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _shopProductCard(int index) {
+    final product = products[index];
+    final color = Color(product['color'] as int);
+    final count = cart[index] ?? 0;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: const Color(0xFFF2E6EE)),
+        boxShadow: const [BoxShadow(color: Color(0x0D512D4B), blurRadius: 15, offset: Offset(0, 6))],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(
+            height: 142,
+            width: double.infinity,
+            child: Stack(children: [
+              Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
+                gradient: LinearGradient(colors: [color.withOpacity(.88), color.withOpacity(.48)], begin: Alignment.topRight, end: Alignment.bottomLeft)))),
+              Positioned(right: -20, top: -32, child: _ShopGlow(size: 130, color: Colors.white.withOpacity(.18))),
+              Positioned(left: 16, bottom: -18, child: Icon(product['icon'] as IconData, size: 125, color: Colors.white.withOpacity(.22))),
+              Center(child: Container(
+                width: 118, height: 94,
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(.18),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: Colors.white.withOpacity(.45), width: 1.5),
+                ),
+                child: CustomPaint(painter: _FabricTexturePainter(color)),
+              )),
+              Positioned(right: 12, top: 12, child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+                child: Text(product['tag'] as String, style: TextStyle(color: color.withOpacity(.95), fontSize: 10, fontWeight: FontWeight.w900)),
+              )),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(15, 13, 15, 15),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(product['name'] as String, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF35243C))),
+              const SizedBox(height: 5),
+              const Text('جزئیات و قیمت پس از انتخاب و استعلام', style: TextStyle(fontSize: 11, color: Color(0xFF8D7C8D))),
+              const SizedBox(height: 12),
+              Row(children: [
+                Expanded(child: Text(count > 0 ? '$count مورد در سبد' : 'قیمت: استعلامی',
+                  style: TextStyle(fontWeight: FontWeight.bold, color: count > 0 ? color : const Color(0xFF6F6171), fontSize: 12))),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(backgroundColor: color, padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9)),
+                  onPressed: () => setState(() => cart[index] = count + 1),
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: const Text('انتخاب'),
+                ),
+              ]),
+            ]),
+          ),
+        ]),
       ),
     );
   }
@@ -1038,52 +1039,72 @@ class _MoblajShopState extends State<MoblajShop> {
   void showCart(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      builder: (context) {
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      builder: (context) => StatefulBuilder(builder: (context, updateSheet) {
         return Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(
-                'سبد خرید مبلاژ',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
+          padding: EdgeInsets.fromLTRB(20, 20, 20, MediaQuery.of(context).viewInsets.bottom + 24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 42, height: 5, decoration: BoxDecoration(color: const Color(0xFFE7DCE5), borderRadius: BorderRadius.circular(8))),
+            const SizedBox(height: 16),
+            const Text('سبد انتخاب مبلاژ', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 12),
+            if (cart.isEmpty) const Padding(padding: EdgeInsets.all(20), child: Text('هنوز محصولی انتخاب نشده است.')),
+            for (final entry in cart.entries.toList())
+              ListTile(
+                leading: CircleAvatar(backgroundColor: Color(products[entry.key]['color'] as int).withOpacity(.15),
+                  child: Icon(products[entry.key]['icon'] as IconData, color: Color(products[entry.key]['color'] as int))),
+                title: Text(products[entry.key]['name'] as String),
+                subtitle: Text('${entry.value} مورد'),
+                trailing: IconButton(icon: const Icon(Icons.remove_circle_outline), onPressed: () {
+                  setState(() { if (entry.value <= 1) { cart.remove(entry.key); } else { cart[entry.key] = entry.value - 1; } });
+                  updateSheet(() {});
+                }),
               ),
-              const SizedBox(height: 20),
-              if (cart.isEmpty)
-                const Text('سبد خرید خالی است'),
-              for (final entry in cart.entries)
-                ListTile(
-                  title: Text(
-                    products[entry.key]['name'] as String,
-                  ),
-                  trailing: Text('${entry.value} عدد'),
-                ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: cart.isEmpty ? null : () {
-                  ScaffoldMessenger.of(context)
-                      .showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'سبد خرید ثبت موقت شد',
-                      ),
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.receipt_long),
-                label: const Text('ادامه ثبت سفارش'),
-              ),
-            ],
-          ),
+            const SizedBox(height: 10),
+            SizedBox(width: double.infinity, child: FilledButton.icon(
+              onPressed: cart.isEmpty ? null : () {
+                Navigator.pop(context);
+                ScaffoldMessenger.of(this.context).showSnackBar(const SnackBar(content: Text('انتخاب‌ها ثبت موقت شدند؛ ثبت نهایی پس از تکمیل اطلاعات سفارش انجام می‌شود.')));
+              },
+              icon: const Icon(Icons.receipt_long_rounded), label: const Text('ادامه ثبت سفارش'),
+            )),
+          ]),
         );
-      },
+      }),
     );
   }
 }
 
+class _ShopGlow extends StatelessWidget {
+  final double size;
+  final Color color;
+  const _ShopGlow({required this.size, required this.color});
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size, height: size,
+    decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+  );
+}
+
+class _FabricTexturePainter extends CustomPainter {
+  final Color color;
+  const _FabricTexturePainter(this.color);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final fill = Paint()..color = Colors.white.withOpacity(.10);
+    canvas.drawRRect(RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(16)), fill);
+    final thread = Paint()..color = Colors.white.withOpacity(.48)..strokeWidth = 1.2;
+    for (double x = -size.height; x < size.width + size.height; x += 9) {
+      canvas.drawLine(Offset(x, 0), Offset(x + size.height, size.height), thread);
+      canvas.drawLine(Offset(x + size.height, 0), Offset(x, size.height), thread);
+    }
+    final seam = Paint()..color = Colors.white.withOpacity(.8)..style = PaintingStyle.stroke..strokeWidth = 2;
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(8, 8, size.width - 16, size.height - 16), const Radius.circular(12)), seam);
+  }
+  @override
+  bool shouldRepaint(covariant _FabricTexturePainter oldDelegate) => oldDelegate.color != color;
+}
 
 class MoblajFabricShowcase extends StatefulWidget {
   const MoblajFabricShowcase({super.key});
