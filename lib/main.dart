@@ -264,6 +264,12 @@ const SizedBox(height: 24),
           () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MoblajFabricShowcase())),
         ),
         item(
+          Icons.handshake_rounded,
+          'دعوت به همکاری و نمایندگی',
+          'جذب کاوردوز ماهر و نماینده در سراسر ایران',
+          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MoblajCooperationPage())),
+        ),
+        item(
           Icons.school,
           'آموزش دوخت',
           'یادگیری مرحله‌به‌مرحله',
@@ -969,4 +975,115 @@ class _MoblajFabricShowcaseState extends State<MoblajFabricShowcase> {
       const SizedBox(height:8),const Text('نمونه‌های این نسخه نمایشی هستند؛ مدیریت آنلاین موجودی، قیمت، تصاویر واقعی، پرداخت و ارسال هنوز متصل نشده است.',
         style:TextStyle(fontSize:12,color:Colors.black54))
     ]));
+}
+
+
+class MoblajCooperationPage extends StatefulWidget {
+  const MoblajCooperationPage({super.key});
+
+  @override
+  State<MoblajCooperationPage> createState() => _MoblajCooperationPageState();
+}
+
+class _MoblajCooperationPageState extends State<MoblajCooperationPage> {
+  String role = 'کاوردوز ماهر';
+  final name = TextEditingController();
+  final phone = TextEditingController();
+  final province = TextEditingController();
+  final city = TextEditingController();
+  final experience = TextEditingController();
+  final skills = TextEditingController();
+  final address = TextEditingController();
+  final portfolio = TextEditingController();
+  String status = '';
+
+  @override
+  void dispose() {
+    for (final c in [name, phone, province, city, experience, skills, address, portfolio]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> submit() async {
+    if (name.text.trim().isEmpty || phone.text.trim().isEmpty ||
+        province.text.trim().isEmpty || city.text.trim().isEmpty) {
+      setState(() => status = 'لطفاً نام، شماره تماس، استان و شهر را تکمیل کنید.');
+      return;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString('moblaj_cooperation_requests');
+    List<dynamic> requests = [];
+    if (raw != null) {
+      try { requests = jsonDecode(raw) as List<dynamic>; } catch (_) {}
+    }
+    requests.insert(0, {
+      'role': role, 'name': name.text.trim(), 'phone': phone.text.trim(),
+      'province': province.text.trim(), 'city': city.text.trim(),
+      'experience': experience.text.trim(), 'skills': skills.text.trim(),
+      'address': address.text.trim(), 'portfolio': portfolio.text.trim(),
+      'createdAt': DateTime.now().toIso8601String(),
+    });
+    await prefs.setString('moblaj_cooperation_requests', jsonEncode(requests));
+    if (!mounted) return;
+    setState(() => status = 'درخواست روی همین دستگاه ذخیره شد. برای ارسال به مدیریت، اتصال سامانه آنلاین هنوز لازم است.');
+  }
+
+  Widget field(TextEditingController c, String label, {int lines = 1, TextInputType type = TextInputType.text}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: TextField(
+        controller: c, maxLines: lines, keyboardType: type,
+        decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('دعوت به همکاری مبلاژ')),
+      body: ListView(padding: const EdgeInsets.all(20), children: [
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(colors: [Color(0xFFFFE1E8), Color(0xFFDDF7EF)]),
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('همراه مبلاژ، در شهر خودت بدرخش!', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+            SizedBox(height: 8),
+            Text('از کاوردوزهای حرفه‌ای تا فعالان توانمند حوزه مبلمان دعوت می‌کنیم برای همکاری و توسعه شبکه مبلاژ در سراسر ایران درخواست خود را ثبت کنند.'),
+          ]),
+        ),
+        const SizedBox(height: 20),
+        const Text('نوع همکاری موردنظر', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<String>(
+          value: role,
+          decoration: const InputDecoration(border: OutlineInputBorder()),
+          items: const [
+            DropdownMenuItem(value: 'کاوردوز ماهر', child: Text('کاوردوز ماهر')),
+            DropdownMenuItem(value: 'نمایندگی مبلاژ', child: Text('درخواست نمایندگی شهر')),
+            DropdownMenuItem(value: 'همکار فروش پارچه و ملزومات', child: Text('همکار فروش پارچه و ملزومات')),
+            DropdownMenuItem(value: 'مربی و مدرس کاوردوزی', child: Text('مربی و مدرس کاوردوزی')),
+          ],
+          onChanged: (v) { if (v != null) setState(() => role = v); },
+        ),
+        const SizedBox(height: 16),
+        field(name, 'نام و نام خانوادگی'),
+        field(phone, 'شماره تماس', type: TextInputType.phone),
+        field(province, 'استان'),
+        field(city, 'شهر'),
+        field(experience, 'سابقه فعالیت (سال)', type: TextInputType.number),
+        field(skills, 'مهارت‌ها و نوع خدمات قابل ارائه', lines: 3),
+        field(address, 'آدرس محل کار یا کارگاه (اختیاری)', lines: 2),
+        field(portfolio, 'لینک یا توضیح نمونه‌کارها (اختیاری)', lines: 2),
+        FilledButton.icon(onPressed: submit, icon: const Icon(Icons.send_rounded), label: const Text('ثبت درخواست همکاری')),
+        if (status.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: Text(status)),
+        const SizedBox(height: 8),
+        const Text('توجه: در این نسخه، درخواست فقط روی همین گوشی ذخیره می‌شود و هنوز برای مدیریت ارسال نمی‌گردد. اتصال امن و آنلاین برای دریافت درخواست‌های همه شهرها در مرحله زیرساخت انجام می‌شود.', style: TextStyle(fontSize: 12, color: Colors.black54)),
+      ]),
+    );
+  }
 }
