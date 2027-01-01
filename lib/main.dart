@@ -483,13 +483,13 @@ const SizedBox(height: 24),
 }
 class MoblajShop extends StatefulWidget {
   const MoblajShop({super.key});
-
   @override
-  
-}State<MoblajShop> createState() => _MoblajShopState();
+  State<MoblajShop> createState() => _MoblajShopState();
+}
 
-
-  finalclass _MoblajShopState extends State<MoblajShop> { products = [
+class _MoblajShopState extends State<MoblajShop> {
+  final List<Map<String, dynamic>> products = [
+   { 
     {
       'name': 'پارچه کشی کاور مبلمان',
       'type': 'پارچه‌ای',
