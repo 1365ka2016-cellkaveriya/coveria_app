@@ -411,57 +411,182 @@ const SizedBox(height: 24),
     );
   }
 
+  Widget measurementGuide() {
+    return Card(
+      color: const Color(0xFFFFF0F6),
+      child: ExpansionTile(
+        leading: const CircleAvatar(
+          backgroundColor: Color(0xFFFFD5E4),
+          child: Icon(Icons.straighten_rounded, color: Color(0xFFE52E75)),
+        ),
+        title: const Text('روش اندازه‌گیری با رسم شکل',
+            style: TextStyle(fontWeight: FontWeight.bold)),
+        subtitle: const Text('راهنمای تصویری مرحله‌به‌مرحله + ثبت اندازه‌ها'),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        children: [
+          const Text('اندازه‌ها را با متر خیاطی، به سانتی‌متر و بدون کشیدن پارچه ثبت کنید.',
+              style: TextStyle(fontWeight: FontWeight.w600)),
+          const SizedBox(height: 14),
+          _measurementStep(
+            '۱. نمای روبه‌رو؛ عرض و ارتفاع کل',
+            'عرض کل مبل را از بیرونی‌ترین لبه دسته چپ تا بیرونی‌ترین لبه دسته راست بگیرید. ارتفاع کل از زمین تا بلندترین نقطه پشتی اندازه‌گیری شود.',
+            Icons.weekend_rounded,
+            ['A ـ عرض کل مبل', 'B ـ ارتفاع کل از زمین'],
+          ),
+          _measurementStep(
+            '۲. نمای جانبی؛ عمق مبل',
+            'از جلوی نشیمن تا عقب‌ترین قسمت پشتی، در امتداد افقی اندازه بگیرید. کوسن‌های جداشدنی را در وضعیت معمول استفاده قرار دهید.',
+            Icons.chair_alt_rounded,
+            ['C ـ عمق کل مبل', 'D ـ ارتفاع دسته از زمین'],
+          ),
+          _measurementStep(
+            '۳. نشیمن و دسته‌ها',
+            'عرض و عمق سطح نشیمن، ارتفاع نشیمن از زمین و پهنای هر دسته را جداگانه ثبت کنید. اگر دو سمت یکسان نیستند، چپ و راست را جدا بنویسید.',
+            Icons.table_restaurant_rounded,
+            ['E ـ عرض نشیمن', 'F ـ عمق نشیمن', 'G ـ ارتفاع نشیمن', 'H ـ پهنای دسته'],
+          ),
+          _measurementStep(
+            '۴. پشتی و جزئیات',
+            'ارتفاع پشتی از روی نشیمن تا بالاترین نقطه، عرض هر بخش، تعداد کوسن‌ها و هر قسمت خاص مثل لمسه، تاج یا گوشه‌های ال‌شکل را یادداشت کنید.',
+            Icons.view_agenda_rounded,
+            ['I ـ ارتفاع پشتی از نشیمن', 'J ـ عرض بخش‌های پشتی'],
+          ),
+          const Divider(height: 26),
+          const Align(
+            alignment: Alignment.centerRight,
+            child: Text('ثبت اندازه‌های این سفارش',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          ),
+          const SizedBox(height: 10),
+          for (final name in [
+            'عرض کل مبل (سانتی‌متر)',
+            'ارتفاع کل مبل (سانتی‌متر)',
+            'عمق کل مبل (سانتی‌متر)',
+            'عرض نشیمن (سانتی‌متر)',
+            'عمق نشیمن (سانتی‌متر)',
+            'ارتفاع نشیمن (سانتی‌متر)',
+            'عرض دسته (سانتی‌متر)',
+            'ارتفاع پشتی از نشیمن (سانتی‌متر)',
+          ])
+            Padding(
+              padding: const EdgeInsets.only(bottom: 9),
+              child: TextField(
+                controller: controller(name),
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: name,
+                  prefixIcon: const Icon(Icons.straighten_rounded),
+                  isDense: true,
+                ),
+              ),
+            ),
+          FilledButton.icon(
+            onPressed: () async {
+              final names = [
+                'عرض کل مبل (سانتی‌متر)',
+                'ارتفاع کل مبل (سانتی‌متر)',
+                'عمق کل مبل (سانتی‌متر)',
+                'عرض نشیمن (سانتی‌متر)',
+                'عمق نشیمن (سانتی‌متر)',
+                'ارتفاع نشیمن (سانتی‌متر)',
+                'عرض دسته (سانتی‌متر)',
+                'ارتفاع پشتی از نشیمن (سانتی‌متر)',
+              ];
+              final data = <String, String>{};
+              for (final name in names) {
+                final value = controller(name).text.trim();
+                if (value.isNotEmpty) data[name] = value;
+              }
+              if (data.isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('ابتدا حداقل یک اندازه را وارد کنید.')),
+                );
+                return;
+              }
+              final prefs = await SharedPreferences.getInstance();
+              await prefs.setString('moblaj_order_measurements', jsonEncode(data));
+              if (!mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('اندازه‌های سفارش ذخیره شد.')),
+              );
+            },
+            icon: const Icon(Icons.save_rounded),
+            label: const Text('ذخیره اندازه‌های سفارش'),
+          ),
+          const SizedBox(height: 8),
+          const Text('نکته: برای مبل ال، سلطنتی یا مدل‌های خاص، از هر قسمت یک عکس جداگانه بگیرید و اندازه‌های چپ و راست را در توضیحات سفارش مشخص کنید.',
+              style: TextStyle(fontSize: 12, color: Colors.black54)),
+        ],
+      ),
+    );
+  }
+
+  Widget _measurementStep(String title, String explanation, IconData icon, List<String> labels) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFFFC2D7)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Icon(icon, color: const Color(0xFFE52E75)),
+            const SizedBox(width: 8),
+            Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.bold))),
+          ]),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 112,
+            width: double.infinity,
+            child: CustomPaint(painter: _SofaMeasurePainter()),
+          ),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: labels.map((label) => Chip(
+              visualDensity: VisualDensity.compact,
+              label: Text(label, style: const TextStyle(fontSize: 11)),
+              backgroundColor: const Color(0xFFE4F8F3),
+            )).toList(),
+          ),
+          const SizedBox(height: 6),
+          Text(explanation, style: const TextStyle(fontSize: 12, height: 1.5)),
+        ],
+      ),
+    );
+  }
+
   Widget orderPage() {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
         heading('ثبت سفارش کاور'),
+        measurementGuide(),
+        const SizedBox(height: 16),
         DropdownButtonFormField<String>(
           value: sofa,
-          decoration: const InputDecoration(
-            labelText: 'نوع مبل',
-          ),
-          items: [
-            'مبل راحتی',
-            'مبل سلطنتی',
-            'مبل ال',
-            'سایر',
-          ].map(
-            (v) => DropdownMenuItem(
-              value: v,
-              child: Text(v),
-            ),
-          ).toList(),
-          onChanged: (v) {
-            if (v != null) {
-              setState(() => sofa = v);
-            }
-          },
+          decoration: const InputDecoration(labelText: 'نوع مبل'),
+          items: ['مبل راحتی', 'مبل سلطنتی', 'مبل ال', 'سایر']
+              .map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
+          onChanged: (v) { if (v != null) setState(() => sofa = v); },
         ),
         const SizedBox(height: 16),
         DropdownButtonFormField<String>(
           value: cover,
-          decoration: const InputDecoration(
-            labelText: 'نوع کاور',
-          ),
-          items: ['پارچه‌ای', 'سلفونی'].map(
-            (v) => DropdownMenuItem(
-              value: v,
-              child: Text(v),
-            ),
-          ).toList(),
-          onChanged: (v) {
-            if (v != null) {
-              setState(() => cover = v);
-            }
-          },
+          decoration: const InputDecoration(labelText: 'نوع کاور'),
+          items: ['پارچه‌ای', 'سلفونی']
+              .map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
+          onChanged: (v) { if (v != null) setState(() => cover = v); },
         ),
         const SizedBox(height: 16),
         TextField(
           onChanged: (v) => fabric = v,
-          decoration: const InputDecoration(
-            labelText: 'جنس یا طرح پارچه',
-          ),
+          decoration: const InputDecoration(labelText: 'جنس یا طرح پارچه'),
         ),
         const SizedBox(height: 16),
         input('متراژ پارچه (متر)'),
@@ -470,57 +595,26 @@ const SizedBox(height: 24),
         input('سایر هزینه‌ها (تومان)'),
         FilledButton(
           onPressed: () async {
-            final keys = [
-              'متراژ پارچه (متر)',
-              'قیمت هر متر (تومان)',
-              'هزینه دوخت (تومان)',
-              'سایر هزینه‌ها (تومان)',
-            ];
-
-            final values = keys.map(
-              (k) => double.tryParse(
-                controller(k).text,
-              ),
-            ).toList();
-
-            if (values.any(
-              (v) => v == null || v < 0,
-            )) {
-              setState(() {
-                message = 'لطفاً اعداد معتبر وارد کنید.';
-              });
+            final keys = ['متراژ پارچه (متر)', 'قیمت هر متر (تومان)', 'هزینه دوخت (تومان)', 'سایر هزینه‌ها (تومان)'];
+            final values = keys.map((k) => double.tryParse(controller(k).text)).toList();
+            if (values.any((v) => v == null || v < 0)) {
+              setState(() => message = 'لطفاً اعداد معتبر وارد کنید.');
               return;
             }
-
-            final total =
-                values[0]! * values[1]! +
-                values[2]! +
-                values[3]!;
-
+            final total = values[0]! * values[1]! + values[2]! + values[3]!;
             await _saveOrder({
-              'sofa': sofa,
-              'cover': cover,
-              'fabric': fabric,
-              'meters': values[0],
-              'meterPrice': values[1],
-              'sewing': values[2],
-              'other': values[3],
+              'sofa': sofa, 'cover': cover, 'fabric': fabric,
+              'meters': values[0], 'meterPrice': values[1],
+              'sewing': values[2], 'other': values[3],
               'total': total.round(),
               'createdAt': DateTime.now().toIso8601String(),
             });
-            setState(() {
-              message =
-                  'قیمت تمام‌شده: '
-                  '${total.round()} تومان\\nسفارش در گوشی ذخیره شد.';
-            });
+            setState(() => message = 'قیمت تمام‌شده: ${total.round()} تومان\\nسفارش در گوشی ذخیره شد.');
           },
           child: const Text('محاسبه هزینه'),
         ),
         const SizedBox(height: 16),
-        Text(
-          message,
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
+        Text(message, style: Theme.of(context).textTheme.titleLarge),
       ],
     );
   }
@@ -690,6 +784,58 @@ const SizedBox(height: 24),
     );
   }
 }
+class _SofaMeasurePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final sofa = Paint()
+      ..color = const Color(0xFF20AFA4)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final accent = Paint()
+      ..color = const Color(0xFFFF4F91)
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+    final left = size.width * 0.16;
+    final right = size.width * 0.84;
+    final top = size.height * 0.18;
+    final seat = size.height * 0.62;
+    final bottom = size.height * 0.83;
+    final path = Path()
+      ..moveTo(left + 12, seat)
+      ..lineTo(left + 12, top + 16)
+      ..quadraticBezierTo(left + 12, top, left + 28, top)
+      ..lineTo(right - 28, top)
+      ..quadraticBezierTo(right - 12, top, right - 12, top + 16)
+      ..lineTo(right - 12, seat)
+      ..lineTo(right, seat + 8)
+      ..lineTo(right, bottom)
+      ..lineTo(left, bottom)
+      ..lineTo(left, seat + 8)
+      ..close();
+    canvas.drawPath(path, sofa);
+    canvas.drawLine(Offset(left + 20, seat), Offset(right - 20, seat), sofa);
+    canvas.drawLine(Offset(size.width * .5, top + 5), Offset(size.width * .5, seat - 4), sofa);
+    canvas.drawLine(Offset(left + 4, bottom + 8), Offset(right - 4, bottom + 8), accent);
+    canvas.drawLine(Offset(left + 4, bottom + 3), Offset(left + 4, bottom + 13), accent);
+    canvas.drawLine(Offset(right - 4, bottom + 3), Offset(right - 4, bottom + 13), accent);
+    canvas.drawLine(Offset(right + 12, top), Offset(right + 12, bottom), accent);
+    canvas.drawLine(Offset(right + 7, top), Offset(right + 17, top), accent);
+    canvas.drawLine(Offset(right + 7, bottom), Offset(right + 17, bottom), accent);
+    final textStyle = const TextStyle(color: Color(0xFFE52E75), fontSize: 10, fontWeight: FontWeight.bold);
+    for (final item in [
+      ['A: عرض', Offset(size.width * .43, bottom + 10)],
+      ['B: ارتفاع', Offset(right + 14, size.height * .42)],
+    ]) {
+      final tp = TextPainter(text: TextSpan(text: item[0] as String, style: textStyle), textDirection: TextDirection.rtl)..layout();
+      tp.paint(canvas, item[1] as Offset);
+    }
+  }
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class MoblajShop extends StatefulWidget {
   const MoblajShop({super.key});
   @override
