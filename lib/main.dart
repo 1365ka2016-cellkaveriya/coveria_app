@@ -446,7 +446,26 @@ const SizedBox(height: 24),
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('مبلاژ'),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFF6F61),
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: const Icon(
+                Icons.weekend_rounded,
+                color: Colors.white,
+                size: 22,
+              ),
+            ),
+            const SizedBox(width: 9),
+            const Text('مبلاژ'),
+          ],
+        ),
         centerTitle: true,
       ),
       body: pages[page],
