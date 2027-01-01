@@ -258,6 +258,12 @@ const SizedBox(height: 24),
         ),
         const SizedBox(height: 24),
         item(
+          Icons.texture,
+          'ویترین پارچه همکاران',
+          'انتخاب طرح، رنگ و ثبت سفارش پارچه',
+          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MoblajFabricShowcase())),
+        ),
+        item(
           Icons.school,
           'آموزش دوخت',
           'یادگیری مرحله‌به‌مرحله',
@@ -851,4 +857,116 @@ class _MoblajShopState extends State<MoblajShop> {
       },
     );
   }
+}
+
+
+class MoblajFabricShowcase extends StatefulWidget {
+  const MoblajFabricShowcase({super.key});
+  @override
+  State<MoblajFabricShowcase> createState() => _MoblajFabricShowcaseState();
+}
+
+class _MoblajFabricShowcaseState extends State<MoblajFabricShowcase> {
+  final fabrics = <Map<String, dynamic>>[
+    {'name':'پارچه کشی چهارطرف‌کش','code':'MB-001','colors':['طوسی','کرم','نسکافه‌ای','ذغالی'],'patterns':['ساده','بافت ریز','بافت برجسته'],'color':const Color(0xFF8B929A)},
+    {'name':'پارچه کشی بافت‌دار','code':'MB-002','colors':['استخوانی','کرم','زرشکی','سرمه‌ای'],'patterns':['بافت ریز','بافت درشت'],'color':const Color(0xFFB99B83)},
+    {'name':'پارچه کشی مخملی','code':'MB-003','colors':['سبز یشمی','آبی','طوسی','زرشکی'],'patterns':['ساده','مخملی'],'color':const Color(0xFF547B70)},
+  ];
+  final cart = <int,int>{};
+  String chosenColor='طوسی', chosenPattern='ساده', status='';
+  final meters=TextEditingController(text:'1'), customer=TextEditingController(),
+    phone=TextEditingController(), receiver=TextEditingController(), city=TextEditingController(),
+    address=TextEditingController(), postal=TextEditingController(), note=TextEditingController();
+
+  @override
+  void dispose() {
+    for(final x in [meters,customer,phone,receiver,city,address,postal,note]) { x.dispose(); }
+    super.dispose();
+  }
+
+  Widget field(TextEditingController c,String label,{TextInputType type=TextInputType.text,int lines=1}) =>
+    Padding(padding:const EdgeInsets.only(bottom:10),child:TextField(controller:c,keyboardType:type,maxLines:lines,
+      decoration:InputDecoration(labelText:label,border:const OutlineInputBorder())));
+
+  Future<void> submitOrder() async {
+    final qty=double.tryParse(meters.text.trim());
+    if(cart.isEmpty || qty==null || qty<=0 || customer.text.trim().isEmpty ||
+      phone.text.trim().isEmpty || city.text.trim().isEmpty || address.text.trim().isEmpty) {
+      setState(()=>status='پارچه، متراژ، نام، تلفن، شهر و آدرس را کامل کنید.'); return;
+    }
+    final prefs=await SharedPreferences.getInstance();
+    List<dynamic> orders=[];
+    final raw=prefs.getString('moblaj_fabric_requests');
+    if(raw!=null) { try { orders=jsonDecode(raw) as List<dynamic>; } catch (_) {} }
+    final invoice='MB-'+DateTime.now().millisecondsSinceEpoch.toString();
+    final items=cart.entries.map((e)=>{'fabric':fabrics[e.key]['name'],'code':fabrics[e.key]['code'],
+      'count':e.value,'color':chosenColor,'pattern':chosenPattern}).toList();
+    orders.insert(0,{'invoice':invoice,'customer':customer.text.trim(),'phone':phone.text.trim(),
+      'receiver':receiver.text.trim(),'city':city.text.trim(),'address':address.text.trim(),
+      'postal':postal.text.trim(),'meters':qty,'items':items,'note':note.text.trim(),
+      'date':DateTime.now().toIso8601String(),'status':'در انتظار تأیید قیمت و موجودی'});
+    await prefs.setString('moblaj_fabric_requests',jsonEncode(orders));
+    if(!mounted)return;
+    setState(()=>status='درخواست با شماره '+invoice+' روی همین گوشی ذخیره شد.');
+    showDialog(context:context,builder:(ctx)=>AlertDialog(
+      title:const Text('پیش‌فاکتور درخواست خرید'),
+      content:SingleChildScrollView(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
+        Text('شماره: '+invoice),const Divider(),Text('خریدار: '+customer.text),Text('تلفن: '+phone.text),
+        Text('تحویل‌گیرنده: '+receiver.text),Text('نشانی: '+city.text+'، '+address.text),
+        Text('کدپستی: '+postal.text),Text('متراژ: '+qty.toString()+' متر'),
+        const SizedBox(height:8),const Text('مبلغ نهایی پس از تأیید قیمت روز و موجودی اعلام می‌شود.'),
+        const Text('این پیش‌فاکتور رسید پرداخت یا تأیید ارسال نیست.')
+      ])),
+      actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('بستن'))]));
+    setState(()=>cart.clear());
+  }
+
+  @override
+  Widget build(BuildContext context)=>Scaffold(
+    appBar:AppBar(title:const Text('ویترین پارچه همکاران')),
+    body:ListView(padding:const EdgeInsets.all(16),children:[
+      Container(padding:const EdgeInsets.all(18),decoration:BoxDecoration(
+        borderRadius:BorderRadius.circular(22),
+        gradient:const LinearGradient(colors:[Color(0xFFFFE1E8),Color(0xFFDDF7EF)])),
+        child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Text('بازار پارچه مبلاژ',style:TextStyle(fontSize:22,fontWeight:FontWeight.bold)),
+          Text('نمونه‌ها را انتخاب کنید و درخواست خرید همکاران را ثبت کنید.') ])),
+      const SizedBox(height:16),
+      const Text('نمونه پارچه‌ها',style:TextStyle(fontSize:19,fontWeight:FontWeight.bold)),
+      for(int i=0;i<fabrics.length;i++) Card(margin:const EdgeInsets.only(top:10),child:Padding(
+        padding:const EdgeInsets.all(13),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Container(height:100,width:double.infinity,decoration:BoxDecoration(
+            color:fabrics[i]['color'] as Color,borderRadius:BorderRadius.circular(13)),
+            child:Center(child:Text(fabrics[i]['code'] as String,
+              style:const TextStyle(color:Colors.white,fontWeight:FontWeight.bold,fontSize:20)))),
+          const SizedBox(height:8),Text(fabrics[i]['name'] as String,
+            style:const TextStyle(fontWeight:FontWeight.bold,fontSize:17)),
+          const Text('قیمت و موجودی: استعلامی'),
+          Wrap(spacing:5,children:[for(final x in fabrics[i]['colors'] as List<String>)
+            ChoiceChip(label:Text(x),selected:chosenColor==x,onSelected:(_)=>setState(()=>chosenColor=x))]),
+          Wrap(spacing:5,children:[for(final x in fabrics[i]['patterns'] as List<String>)
+            ChoiceChip(label:Text(x),selected:chosenPattern==x,onSelected:(_)=>setState(()=>chosenPattern=x))]),
+          Align(alignment:Alignment.centerLeft,child:FilledButton.icon(
+            onPressed:()=>setState(()=>cart[i]=(cart[i]??0)+1),
+            icon:const Icon(Icons.add_shopping_cart),label:const Text('انتخاب پارچه')))
+        ]))),
+      const Divider(height:30),
+      Text('سبد انتخاب: '+cart.values.fold<int>(0,(a,b)=>a+b).toString()+' مورد',
+        style:const TextStyle(fontWeight:FontWeight.bold,fontSize:18)),
+      for(final e in cart.entries) ListTile(title:Text(fabrics[e.key]['name'] as String),
+        subtitle:Text('تعداد انتخاب: '+e.value.toString()),
+        trailing:IconButton(icon:const Icon(Icons.delete_outline),onPressed:()=>setState(()=>cart.remove(e.key)))),
+      const SizedBox(height:12),const Text('اطلاعات خریدار و ارسال',
+        style:TextStyle(fontWeight:FontWeight.bold,fontSize:18)),
+      field(meters,'متراژ موردنیاز (متر)',type:TextInputType.number),
+      field(customer,'نام و نام خانوادگی'),field(phone,'شماره تماس',type:TextInputType.phone),
+      field(receiver,'نام تحویل‌گیرنده'),field(city,'استان و شهر'),
+      field(address,'آدرس کامل پستی',lines:3),field(postal,'کدپستی',type:TextInputType.number),
+      field(note,'توضیحات سفارش (اختیاری)',lines:2),
+      FilledButton.icon(onPressed:submitOrder,icon:const Icon(Icons.receipt_long),
+        label:const Text('ثبت درخواست و صدور پیش‌فاکتور')),
+      if(status.isNotEmpty)Padding(padding:const EdgeInsets.only(top:10),child:Text(status)),
+      const SizedBox(height:8),const Text('نمونه‌های این نسخه نمایشی هستند؛ مدیریت آنلاین موجودی، قیمت، تصاویر واقعی، پرداخت و ارسال هنوز متصل نشده است.',
+        style:TextStyle(fontSize:12,color:Colors.black54))
+    ]));
 }
