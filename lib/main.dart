@@ -446,7 +446,7 @@ const SizedBox(height: 24),
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('کاوریا'),
+        title: const Text('مبلاژ'),
         centerTitle: true,
       ),
       body: pages[page],
