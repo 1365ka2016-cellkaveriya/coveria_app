@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
-  runApp(const Moblaj App());
+  runApp(const MoblajApp));
 }
 
 class MoblajApp extends StatelessWidget {
