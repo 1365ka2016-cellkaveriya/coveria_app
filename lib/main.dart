@@ -20,9 +20,9 @@ class MoblajApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF14584C),
+          seedColor: const Color(0xFFE87991),
         ),
-        scaffoldBackgroundColor: const Color(0xFFF7F5EF),
+        scaffoldBackgroundColor: const Color(0xFFFFFBFD),
       ),
       home: const MoblajHome(),
     );
@@ -160,7 +160,7 @@ class MoblajHomeState extends State<MoblajHome> {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        'کاوریا',
+        'مبلاژ',
         style: TextStyle(
           fontSize: 34,
           fontWeight: FontWeight.bold,
@@ -187,7 +187,7 @@ const SizedBox(height: 24),
 
         item(
           Icons.storefront_rounded,
-          'فروشگاه کاوریا',
+          'فروشگاه مبلاژ',
           'خرید پارچه، سلفون و کاور مبلمان',
           () => Navigator.push(
             context,
@@ -527,9 +527,9 @@ class _MoblajShopState extends State<MoblajShop> {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF8F0),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF5B21B6),
+        backgroundColor: const Color(0xFFE87991),
         foregroundColor: Colors.white,
-        title: const Text('فروشگاه تخصصی کاوریا'),
+        title: const Text('فروشگاه تخصصی مبلاژ'),
         actions: [
           IconButton(
             onPressed: () => showCart(context),
@@ -549,8 +549,8 @@ class _MoblajShopState extends State<MoblajShop> {
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [
-                  Color(0xFF7C3AED),
-                  Color(0xFFEC4899),
+                  Color(0xFF8EDFD0),
+                  Color(0xFFE87991),
                   Color(0xFFFFA94D),
                 ],
               ),
@@ -690,7 +690,7 @@ class _MoblajShopState extends State<MoblajShop> {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text(
-                'سبد خرید کاوریا',
+                'سبد خرید مبلاژ',
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
