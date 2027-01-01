@@ -844,12 +844,24 @@ class _MoblajShopState extends State<MoblajShop> {
     {'name':'کاور آماده مبلمان','type':'کاور آماده','color':0xFFFF5792,'icon':Icons.weekend_rounded,'tag':'آماده سفارش','image':'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1000'},
   ];
   final Map<int, int> cart = {};
+  final TextEditingController searchController = TextEditingController();
   String selected = 'همه';
+  String searchQuery = '';
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final normalizedQuery = searchQuery.trim().toLowerCase();
     final visible = List<int>.generate(products.length, (i) => i)
-        .where((i) => selected == 'همه' || selected == products[i]['type'])
+        .where((i) => (selected == 'همه' || selected == products[i]['type']) &&
+            (normalizedQuery.isEmpty ||
+                (products[i]['name'] as String).toLowerCase().contains(normalizedQuery) ||
+                (products[i]['tag'] as String).toLowerCase().contains(normalizedQuery)))
         .toList();
     return Scaffold(
       backgroundColor: const Color(0xFFFFF8FC),
@@ -948,6 +960,36 @@ class _MoblajShopState extends State<MoblajShop> {
             ]),
           ),
           const SizedBox(height: 20),
+          TextField(
+            controller: searchController,
+            textDirection: TextDirection.rtl,
+            onChanged: (value) => setState(() => searchQuery = value),
+            decoration: InputDecoration(
+              hintText: 'جستجو در پارچه و کاور...',
+              prefixIcon: const Icon(Icons.search_rounded),
+              suffixIcon: searchQuery.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: 'پاک کردن جستجو',
+                      onPressed: () {
+                        searchController.clear();
+                        setState(() => searchQuery = '');
+                      },
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(17),
+                borderSide: const BorderSide(color: Color(0xFFF0E4EC)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(17),
+                borderSide: const BorderSide(color: Color(0xFFF0E4EC)),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           Row(children: [
             const Expanded(child: Text('کالکشن محصولات', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF35243C)))),
             Text('${visible.length} محصول', style: const TextStyle(color: Color(0xFF8D7890), fontSize: 12)),
@@ -972,6 +1014,26 @@ class _MoblajShopState extends State<MoblajShop> {
             ]),
           ),
           const SizedBox(height: 12),
+          if (visible.isEmpty)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: const Color(0xFFF0E4EC)),
+              ),
+              child: const Column(children: [
+                Icon(Icons.search_off_rounded, size: 34, color: Color(0xFF9B8797)),
+                SizedBox(height: 8),
+                Text('محصولی با این عبارت پیدا نشد.',
+                    style: TextStyle(fontWeight: FontWeight.bold)),
+                SizedBox(height: 4),
+                Text('عبارت دیگری جستجو کنید یا فیلتر دسته‌بندی را تغییر دهید.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, color: Color(0xFF8D7890))),
+              ]),
+            ),
           for (final index in visible)
             _shopProductCard(index),
           const SizedBox(height: 8),
