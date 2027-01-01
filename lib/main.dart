@@ -192,7 +192,7 @@ const SizedBox(height: 24),
           () => Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => const CoveriaShop(),
+              builder: (_) => const MoblajShop( ),
             ),
           ),
         ),
