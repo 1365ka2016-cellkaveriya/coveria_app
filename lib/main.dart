@@ -838,10 +838,10 @@ class MoblajShop extends StatefulWidget {
 
 class _MoblajShopState extends State<MoblajShop> {
   final List<Map<String, dynamic>> products = [
-    {'name':'پارچه کشی چهارطرف‌کش','type':'پارچه‌ای','color':0xFF19B7A5,'icon':Icons.texture_rounded,'tag':'پرفروش','image':'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1000'},
-    {'name':'پارچه بافت برجسته','type':'پارچه‌ای','color':0xFFFF9F43,'icon':Icons.grid_4x4_rounded,'tag':'خاص و لوکس','image':'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1000'},
-    {'name':'سلفون شفاف کاور','type':'سلفونی','color':0xFF55A8F5,'icon':Icons.layers_rounded,'tag':'شفاف و محافظ','image':'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000'},
-    {'name':'کاور آماده مبلمان','type':'کاور آماده','color':0xFFFF5792,'icon':Icons.weekend_rounded,'tag':'آماده سفارش','image':'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1000'},
+    {'name':'پارچه کشی چهارطرف‌کش','type':'پارچه‌ای','color':0xFF19B7A5,'icon':Icons.texture_rounded,'tag':'پرفروش'},
+    {'name':'پارچه بافت برجسته','type':'پارچه‌ای','color':0xFFFF9F43,'icon':Icons.grid_4x4_rounded,'tag':'خاص و لوکس'},
+    {'name':'سلفون شفاف کاور','type':'سلفونی','color':0xFF55A8F5,'icon':Icons.layers_rounded,'tag':'شفاف و محافظ'},
+    {'name':'کاور آماده مبلمان','type':'کاور آماده','color':0xFFFF5792,'icon':Icons.weekend_rounded,'tag':'آماده سفارش'},
   ];
   final Map<int, int> cart = {};
   final TextEditingController searchController = TextEditingController();
@@ -901,10 +901,12 @@ class _MoblajShopState extends State<MoblajShop> {
             ),
             child: Stack(
               children: [
-                Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(30),
-                  child: Image.network('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400',
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const SizedBox.expand()))),
+                Positioned.fill(child: ClipRRect(
+                  borderRadius: BorderRadius.circular(30),
+                  child: CustomPaint(
+                    painter: _FabricTexturePainter(const Color(0xFF713B86)),
+                  ),
+                )),
                 Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30),
                   gradient: LinearGradient(begin: Alignment.centerRight, end: Alignment.centerLeft,
@@ -1075,12 +1077,24 @@ class _MoblajShopState extends State<MoblajShop> {
             height: 142,
             width: double.infinity,
             child: Stack(children: [
-              Positioned.fill(child: Image.network(
-                product['image'] as String,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => DecoratedBox(decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: [color.withOpacity(.92), color.withOpacity(.55)], begin: Alignment.topRight, end: Alignment.bottomLeft)),
-                  child: Center(child: Icon(product['icon'] as IconData, size: 90, color: Colors.white.withOpacity(.65)))),
+              Positioned.fill(child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [color, color.withValues(alpha: .72)],
+                    begin: Alignment.topRight,
+                    end: Alignment.bottomLeft,
+                  ),
+                ),
+                child: CustomPaint(
+                  painter: _FabricTexturePainter(color),
+                  child: Center(
+                    child: Icon(
+                      product['icon'] as IconData,
+                      size: 82,
+                      color: Colors.white.withValues(alpha: .82),
+                    ),
+                  ),
+                ),
               )),
               Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
@@ -1175,15 +1189,29 @@ class _FabricTexturePainter extends CustomPainter {
   const _FabricTexturePainter(this.color);
   @override
   void paint(Canvas canvas, Size size) {
-    final fill = Paint()..color = Colors.white.withOpacity(.10);
-    canvas.drawRRect(RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(16)), fill);
-    final thread = Paint()..color = Colors.white.withOpacity(.48)..strokeWidth = 1.2;
+    final fill = Paint()..color = color.withValues(alpha: .12);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(16)),
+      fill,
+    );
+    final thread = Paint()
+      ..color = Colors.white.withValues(alpha: .24)
+      ..strokeWidth = 1.2;
     for (double x = -size.height; x < size.width + size.height; x += 9) {
       canvas.drawLine(Offset(x, 0), Offset(x + size.height, size.height), thread);
       canvas.drawLine(Offset(x + size.height, 0), Offset(x, size.height), thread);
     }
-    final seam = Paint()..color = Colors.white.withOpacity(.8)..style = PaintingStyle.stroke..strokeWidth = 2;
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(8, 8, size.width - 16, size.height - 16), const Radius.circular(12)), seam);
+    final seam = Paint()
+      ..color = Colors.white.withValues(alpha: .45)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(8, 8, size.width - 16, size.height - 16),
+        const Radius.circular(12),
+      ),
+      seam,
+    );
   }
   @override
   bool shouldRepaint(covariant _FabricTexturePainter oldDelegate) => oldDelegate.color != color;
