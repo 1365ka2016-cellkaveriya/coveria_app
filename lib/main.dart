@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
@@ -43,6 +46,60 @@ class MoblajHomeState extends State<MoblajHome> {
   String fabric = 'انتخاب نشده';
   String message = '';
   final Map<String, TextEditingController> fields = {};
+  List<Map<String, dynamic>> savedOrders = [];
+  Map<String, String> savedMeasurements = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedData();
+  }
+
+  Future<void> _loadSavedData() async {
+    final prefs = await SharedPreferences.getInstance();
+    final ordersJson = prefs.getString('moblaj_orders');
+    final measurementsJson = prefs.getString('moblaj_measurements');
+    if (!mounted) return;
+    setState(() {
+      if (ordersJson != null) {
+        try {
+          savedOrders = (jsonDecode(ordersJson) as List)
+              .map((e) => Map<String, dynamic>.from(e as Map))
+              .toList();
+        } catch (_) {
+          savedOrders = [];
+        }
+      }
+      if (measurementsJson != null) {
+        try {
+          savedMeasurements =
+              Map<String, String>.from(jsonDecode(measurementsJson) as Map);
+        } catch (_) {
+          savedMeasurements = {};
+        }
+      }
+    });
+  }
+
+  Future<void> _saveMeasurements() async {
+    final names = ['عرض مبل', 'ارتفاع مبل', 'عمق مبل', 'عرض دسته', 'ارتفاع نشیمن'];
+    final data = <String, String>{};
+    for (final name in names) {
+      final value = controller(name).text.trim();
+      if (value.isNotEmpty) data[name] = value;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('moblaj_measurements', jsonEncode(data));
+    if (!mounted) return;
+    setState(() => savedMeasurements = data);
+  }
+
+  Future<void> _saveOrder(Map<String, dynamic> order) async {
+    final prefs = await SharedPreferences.getInstance();
+    savedOrders.insert(0, order);
+    await prefs.setString('moblaj_orders', jsonEncode(savedOrders));
+    if (mounted) setState(() {});
+  }
 
   TextEditingController controller(String key) {
     return fields.putIfAbsent(
@@ -327,7 +384,7 @@ const SizedBox(height: 24),
         input('هزینه دوخت (تومان)'),
         input('سایر هزینه‌ها (تومان)'),
         FilledButton(
-          onPressed: () {
+          onPressed: () async {
             final keys = [
               'متراژ پارچه (متر)',
               'قیمت هر متر (تومان)',
@@ -355,10 +412,21 @@ const SizedBox(height: 24),
                 values[2]! +
                 values[3]!;
 
+            await _saveOrder({
+              'sofa': sofa,
+              'cover': cover,
+              'fabric': fabric,
+              'meters': values[0],
+              'meterPrice': values[1],
+              'sewing': values[2],
+              'other': values[3],
+              'total': total.round(),
+              'createdAt': DateTime.now().toIso8601String(),
+            });
             setState(() {
               message =
                   'قیمت تمام‌شده: '
-                  '${total.round()} تومان';
+                  '${total.round()} تومان\\nسفارش در گوشی ذخیره شد.';
             });
           },
           child: const Text('محاسبه هزینه'),
@@ -390,19 +458,32 @@ const SizedBox(height: 24),
         ])
           input(name),
         FilledButton(
-          onPressed: () {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'ابعاد در فرم فعلی باقی می‌ماند. '
-                  'ذخیره دائمی هنوز فعال نیست.',
-                ),
-              ),
+          onPressed: () async {
+            await _saveMeasurements();
+            if (!mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('ابعاد با موفقیت در گوشی ذخیره شد.')),
             );
           },
-          child: const Text('ثبت موقت ابعاد'),
+          child: const Text('ذخیره ابعاد'),
         ),
+        const SizedBox(height: 12),
+        if (savedMeasurements.isNotEmpty)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('آخرین ابعاد ذخیره‌شده',
+                      style: TextStyle(fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 8),
+                  for (final entry in savedMeasurements.entries)
+                    Text('${entry.key}: ${entry.value} سانتی‌متر'),
+                ],
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -421,8 +502,32 @@ const SizedBox(height: 24),
         item(
           Icons.history,
           'سوابق سفارش',
-          'در حال توسعه',
-          () {},
+          '${savedOrders.length} سفارش ذخیره‌شده روی این گوشی',
+          () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => Scaffold(
+              appBar: AppBar(title: const Text('سوابق سفارش')),
+              body: savedOrders.isEmpty
+                  ? const Center(child: Text('هنوز سفارشی ذخیره نشده است.'))
+                  : ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: savedOrders.length,
+                      itemBuilder: (context, index) {
+                        final order = savedOrders[index];
+                        return Card(
+                          child: ListTile(
+                            title: Text('${order['sofa']} - ${order['cover']}'),
+                            subtitle: Text('پارچه: ${order['fabric']}\\n'
+                                'متراژ: ${order['meters']} متر'),
+                            isThreeLine: true,
+                            trailing: Text('${order['total']} تومان',
+                                style: const TextStyle(fontWeight: FontWeight.bold)),
+                          ),
+                        );
+                      },
+                    ),
+            )),
+          ),
         ),
         item(
           Icons.settings,
