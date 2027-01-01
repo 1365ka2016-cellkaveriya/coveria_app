@@ -485,11 +485,11 @@ class MoblajShop extends StatefulWidget {
   const MoblajShop({super.key});
 
   @override
-  State<CoveriaShop> createState() => _CoveriaShopState();
-}
+  
+}State<MoblajShop> createState() => _MoblajShopState();
 
-class _CoveriaShopState extends State<CoveriaShop> {
-  final products = [
+
+  finalclass _MoblajShopState extends State<MoblajShop> { products = [
     {
       'name': 'پارچه کشی کاور مبلمان',
       'type': 'پارچه‌ای',
