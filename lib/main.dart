@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
-  runApp(const CoveriaApp());
+  runApp(const Moblaj App());
 }
 
-class CoveriaApp extends StatelessWidget {
-  const CoveriaApp({super.key});
+class MoblajApp extends StatelessWidget {
+  const MoblajApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,19 +24,19 @@ class CoveriaApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: const Color(0xFFF7F5EF),
       ),
-      home: const CoveriaHome(),
+      home: const MoblajHome(),
     );
   }
 }
 
-class CoveriaHome extends StatefulWidget {
-  const CoveriaHome({super.key});
+class MoblajHome extends StatefulWidget {
+  const MoblajHome({super.key});
 
   @override
-  State<CoveriaHome> createState() => _CoveriaHomeState();
+  State<MoblajHome> createState() => _CoveriaHomeState();
 }
 
-class _CoveriaHomeState extends State<CoveriaHome> {
+class MoblajHomeState extends State<MoblajHome> {
   int page = 0;
   String sofa = 'مبل راحتی';
   String cover = 'پارچه‌ای';
