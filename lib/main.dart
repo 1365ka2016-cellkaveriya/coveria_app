@@ -22,10 +22,83 @@ class MoblajApp extends StatelessWidget {
           GlobalMaterialLocalizations.delegates,
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFE87991),
+        colorScheme: const ColorScheme.light(
+          primary: Color(0xFFFF3D81),
+          onPrimary: Colors.white,
+          secondary: Color(0xFF00BFAF),
+          onSecondary: Colors.white,
+          tertiary: Color(0xFFFFC400),
+          onTertiary: Color(0xFF3B2B00),
+          surface: Color(0xFFFFFFFF),
+          onSurface: Color(0xFF29243A),
+          error: Color(0xFFE53935),
         ),
-        scaffoldBackgroundColor: const Color(0xFFFFFBFD),
+        scaffoldBackgroundColor: const Color(0xFFFFF5FA),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFFF3D81),
+          foregroundColor: Colors.white,
+          elevation: 0,
+          centerTitle: false,
+        ),
+        cardTheme: CardThemeData(
+          color: Colors.white,
+          elevation: 2,
+          shadowColor: Color(0x1AFF3D81),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(20)),
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFFFF3D81),
+            foregroundColor: Colors.white,
+            minimumSize: const Size(0, 48),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15),
+            ),
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFFFF3D81),
+            foregroundColor: Colors.white,
+            minimumSize: const Size(0, 48),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15),
+            ),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: const Color(0xFFFFFAFC),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Color(0xFFFFB3CC)),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Color(0xFFFFB3CC)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Color(0xFFFF3D81), width: 2),
+          ),
+        ),
+        chipTheme: ChipThemeData(
+          backgroundColor: const Color(0xFFE3FAF6),
+          selectedColor: const Color(0xFFFFD5E4),
+          side: const BorderSide(color: Color(0xFF9AE8DE)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(13),
+          ),
+        ),
+        navigationBarTheme: const NavigationBarThemeData(
+          backgroundColor: Colors.white,
+          indicatorColor: Color(0xFFFFD5E4),
+          labelTextStyle: WidgetStatePropertyAll(
+            TextStyle(fontWeight: FontWeight.w600),
+          ),
+        ),
       ),
       home: const MoblajHome(),
     );
