@@ -481,7 +481,7 @@ const SizedBox(height: 24),
     );
   }
 }
-class CoveriaShop extends StatefulWidget {
+class MoblajShop extends StatefulWidget {
   const CoveriaShop({super.key});
 
   @override
