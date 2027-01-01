@@ -355,10 +355,10 @@ const SizedBox(height: 24),
           () => setState(() => page = 2),
         ),
         item(
-          Icons.straighten,
-          'اندازه‌گیری',
-          'ثبت ابعاد مبلمان',
-          () => setState(() => page = 3),
+          Icons.lightbulb_outline_rounded,
+          'ایده‌ها و نمونه‌کارها',
+          'الهام از ترکیب رنگ، پارچه و مدل کاور',
+          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MoblajShop())),
         ),
         item(
           Icons.person,
@@ -933,6 +933,25 @@ class _MoblajShopState extends State<MoblajShop> {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 18),
+          Container(
+            padding: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFE7F0),
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: const Color(0xFFFFC5DA)),
+            ),
+            child: const Row(children: [
+              Icon(Icons.auto_awesome_rounded, color: Color(0xFFE64D8A), size: 28),
+              SizedBox(width: 10),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('از ایده تا انتخاب نهایی', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: Color(0xFF713B86))),
+                SizedBox(height: 4),
+                Text('رنگ‌ها را مقایسه کنید، بافت دلخواه را پیدا کنید و بعد به سراغ سفارش بروید.',
+                  style: TextStyle(fontSize: 11, height: 1.5, color: Color(0xFF6F5368))),
+              ])),
+            ]),
           ),
           const SizedBox(height: 20),
           Row(children: [
