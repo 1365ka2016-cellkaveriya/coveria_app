@@ -36,38 +36,68 @@ jobs:
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp" android:height="108dp"
               android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#FF174F5B"
+                  android:pathData="M24,51 Q24,43 32,43 H76 Q84,43 84,51 V69 H24 Z"/>
               <path android:fillColor="#FFFFFFFF"
-                  android:pathData="M27,30 Q27,25 32,25 H76 Q81,25 81,30 V54 H27 Z"/>
-              <path android:fillColor="#FFFFFFFF"
-                  android:pathData="M20,53 Q20,49 25,49 H83 Q88,49 88,54 V68 H20 Z"/>
-              <path android:fillColor="#FFFFFFFF"
-                  android:pathData="M15,43 Q15,39 19,39 H25 V69 H15 Z"/>
-              <path android:fillColor="#FFFFFFFF"
-                  android:pathData="M83,39 H89 Q93,39 93,43 V69 H83 Z"/>
-              <path android:fillColor="#FFFFFFFF"
-                  android:pathData="M25,69 H32 V78 H25 Z M76,69 H83 V78 H76 Z"/>
+                  android:pathData="M28,32 Q28,25 35,25 H73 Q80,25 80,32 V49 H28 Z"/>
               <path android:fillColor="#FFFFD166"
-                  android:pathData="M52,29 H56 V50 H52 Z"/>
+                  android:pathData="M32,31 Q32,29 35,29 H49 V44 H32 Z"/>
+              <path android:fillColor="#FF80DED2"
+                  android:pathData="M53,29 H73 Q76,29 76,33 V44 H53 Z"/>
+              <path android:fillColor="#FFFF6F91"
+                  android:pathData="M20,48 Q20,44 25,44 H83 Q88,44 88,49 V64 Q78,59 69,64 Q57,71 45,64 Q33,58 20,65 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M17,47 Q17,42 22,42 H29 V69 H17 Z M79,42 H86 Q91,42 91,47 V69 H79 Z"/>
+              <path android:fillColor="#FF174F5B"
+                  android:pathData="M27,68 H34 V80 H27 Z M74,68 H81 V80 H74 Z"/>
+              <path android:fillColor="#FFFFD166"
+                  android:pathData="M49,50 Q54,46 59,50 L64,58 Q55,63 46,58 Z"/>
           </vector>
           EOF
           cat > android/app/src/main/res/drawable/ic_moblaj_legacy.xml <<'EOF'
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp" android:height="108dp"
               android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#FFFF6F61"
-                  android:pathData="M0,0 H108 V108 H0 Z"/>
+              <path android:fillColor="#FFFFF0E8" android:pathData="M0,0 H108 V108 H0 Z"/>
+              <path android:fillColor="#FF174F5B"
+                  android:pathData="M24,51 Q24,43 32,43 H76 Q84,43 84,51 V69 H24 Z"/>
               <path android:fillColor="#FFFFFFFF"
-                  android:pathData="M27,30 Q27,25 32,25 H76 Q81,25 81,30 V54 H27 Z"/>
-              <path android:fillColor="#FFFFFFFF"
-                  android:pathData="M20,53 Q20,49 25,49 H83 Q88,49 88,54 V68 H20 Z"/>
-              <path android:fillColor="#FFFFFFFF"
-                  android:pathData="M15,43 Q15,39 19,39 H25 V69 H15 Z"/>
-              <path android:fillColor="#FFFFFFFF"
-                  android:pathData="M83,39 H89 Q93,39 93,43 V69 H83 Z"/>
-              <path android:fillColor="#FFFFFFFF"
-                  android:pathData="M25,69 H32 V78 H25 Z M76,69 H83 V78 H76 Z"/>
+                  android:pathData="M28,32 Q28,25 35,25 H73 Q80,25 80,32 V49 H28 Z"/>
               <path android:fillColor="#FFFFD166"
-                  android:pathData="M52,29 H56 V50 H52 Z"/>
+                  android:pathData="M32,31 Q32,29 35,29 H49 V44 H32 Z"/>
+              <path android:fillColor="#FF80DED2"
+                  android:pathData="M53,29 H73 Q76,29 76,33 V44 H53 Z"/>
+              <path android:fillColor="#FFFF6F91"
+                  android:pathData="M20,48 Q20,44 25,44 H83 Q88,44 88,49 V64 Q78,59 69,64 Q57,71 45,64 Q33,58 20,65 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M17,47 Q17,42 22,42 H29 V69 H17 Z M79,42 H86 Q91,42 91,47 V69 H79 Z"/>
+              <path android:fillColor="#FF174F5B"
+                  android:pathData="M27,68 H34 V80 H27 Z M74,68 H81 V80 H74 Z"/>
+              <path android:fillColor="#FFFFD166"
+                  android:pathData="M49,50 Q54,46 59,50 L64,58 Q55,63 46,58 Z"/>
+          </vector>
+          EOF
+          cat > android/app/src/main/res/drawable/ic_moblaj_background.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#FFFFF0E8" android:pathData="M0,0 H108 V108 H0 Z"/>
+          </vector>
+          EOF
+          cat > android/app/src/main/res/drawable/ic_moblaj_monochrome.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M24,51 Q24,43 32,43 H76 Q84,43 84,51 V69 H24 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M28,32 Q28,25 35,25 H73 Q80,25 80,32 V49 H28 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M20,48 Q20,44 25,44 H83 Q88,44 88,49 V64 Q78,59 69,64 Q57,71 45,64 Q33,58 20,65 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M17,47 Q17,42 22,42 H29 V69 H17 Z M79,42 H86 Q91,42 91,47 V69 H79 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M27,68 H34 V80 H27 Z M74,68 H81 V80 H74 Z"/>
           </vector>
           EOF
           cat > android/app/src/main/res/mipmap-anydpi/ic_launcher.xml <<'EOF'
@@ -75,13 +105,14 @@ jobs:
           EOF
           cat > android/app/src/main/res/values/moblaj_colors.xml <<'EOF'
           <resources>
-              <color name="moblaj_icon_background">#FFFF6F61</color>
+              <color name="moblaj_icon_background">#FFFFF0E8</color>
           </resources>
           EOF
           cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="@color/moblaj_icon_background"/>
+              <background android:drawable="@drawable/ic_moblaj_background"/>
               <foreground android:drawable="@drawable/ic_moblaj_foreground"/>
+              <monochrome android:drawable="@drawable/ic_moblaj_monochrome"/>
           </adaptive-icon>
           EOF
           python3 - <<'PY'
