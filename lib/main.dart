@@ -11,7 +11,7 @@ class CoveriaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'کاوریا',
+      title: 'مبلاژ',
       debugShowCheckedModeBanner: false,
       locale: const Locale('fa'),
       supportedLocales: const [Locale('fa')],
