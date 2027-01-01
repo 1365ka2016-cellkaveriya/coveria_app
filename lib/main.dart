@@ -355,12 +355,6 @@ const SizedBox(height: 24),
           () => setState(() => page = 2),
         ),
         item(
-          Icons.lightbulb_outline_rounded,
-          'ایده‌ها و نمونه‌کارها',
-          'الهام از ترکیب رنگ، پارچه و مدل کاور',
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MoblajShop())),
-        ),
-        item(
           Icons.person,
           'حساب کاربری',
           'اشتراک و اطلاعات کاربر',
