@@ -25,6 +25,79 @@ jobs:
             flutter create --platforms=android --project-name coveria_app .
           fi
 
+      - name: نصب لوگوی اختصاصی مبلاژ
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          mkdir -p android/app/src/main/res/mipmap-anydpi
+          mkdir -p android/app/src/main/res/mipmap-anydpi-v26
+          mkdir -p android/app/src/main/res/values
+          cat > android/app/src/main/res/drawable/ic_moblaj_foreground.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M27,30 Q27,25 32,25 H76 Q81,25 81,30 V54 H27 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M20,53 Q20,49 25,49 H83 Q88,49 88,54 V68 H20 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M15,43 Q15,39 19,39 H25 V69 H15 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M83,39 H89 Q93,39 93,43 V69 H83 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M25,69 H32 V78 H25 Z M76,69 H83 V78 H76 Z"/>
+              <path android:fillColor="#FFFFD166"
+                  android:pathData="M52,29 H56 V50 H52 Z"/>
+          </vector>
+          EOF
+          cat > android/app/src/main/res/drawable/ic_moblaj_legacy.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#FFFF6F61"
+                  android:pathData="M0,0 H108 V108 H0 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M27,30 Q27,25 32,25 H76 Q81,25 81,30 V54 H27 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M20,53 Q20,49 25,49 H83 Q88,49 88,54 V68 H20 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M15,43 Q15,39 19,39 H25 V69 H15 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M83,39 H89 Q93,39 93,43 V69 H83 Z"/>
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M25,69 H32 V78 H25 Z M76,69 H83 V78 H76 Z"/>
+              <path android:fillColor="#FFFFD166"
+                  android:pathData="M52,29 H56 V50 H52 Z"/>
+          </vector>
+          EOF
+          cat > android/app/src/main/res/mipmap-anydpi/ic_launcher.xml <<'EOF'
+          <drawable xmlns:android="http://schemas.android.com/apk/res/android">@drawable/ic_moblaj_legacy</drawable>
+          EOF
+          cat > android/app/src/main/res/values/moblaj_colors.xml <<'EOF'
+          <resources>
+              <color name="moblaj_icon_background">#FFFF6F61</color>
+          </resources>
+          EOF
+          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/moblaj_icon_background"/>
+              <foreground android:drawable="@drawable/ic_moblaj_foreground"/>
+          </adaptive-icon>
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          s = re.sub(r'android:label="[^"]*"', 'android:label="مبلاژ"', s, count=1)
+          if 'android:icon=' in s:
+              s = re.sub(r'android:icon="[^"]*"', 'android:icon="@mipmap/ic_launcher"', s, count=1)
+          else:
+              s = s.replace('<application', '<application android:icon="@mipmap/ic_launcher"', 1)
+          if 'android:roundIcon=' in s:
+              s = re.sub(r'android:roundIcon="[^"]*"', 'android:roundIcon="@mipmap/ic_launcher"', s, count=1)
+          p.write_text(s)
+          PY
+
       - name: نصب وابستگی‌ها
         run: flutter pub get
 
