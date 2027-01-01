@@ -33,7 +33,7 @@ class MoblajHome extends StatefulWidget {
   const MoblajHome({super.key});
 
   @override
-  State<MoblajHome> createState() => _CoveriaHomeState();
+  State<MoblajHome> createState() => MoblajHomeState();
 }
 
 class MoblajHomeState extends State<MoblajHome> {
